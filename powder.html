@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powder Collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1a012c, #12001f, #0a0012);
+      color: #f9f6ff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #f6b7ff;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px #b65cff, 0 0 20px #c78bff;
+    }
+
+    .search-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    #inp1 {
+      width: 350px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      background: #2d0346;
+      color: white;
+      box-shadow: 0 0 10px #a743ff;
+      transition: all 0.3s ease;
+    }
+
+    #inp1:focus {
+      box-shadow: 0 0 20px #c17cff;
+    }
+
+    #searchBtn {
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      background: linear-gradient(45deg, #a743ff, #ff3fb4);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #searchBtn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #ff66c4;
+    }
+
+    .btn-home {
+      background: linear-gradient(45deg, #a743ff, #ff3fb4);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 10px #a743ff;
+      transition: all 0.3s ease;
+    }
+
+    .btn-home:hover {
+      box-shadow: 0 0 20px #ff3fb4;
+      transform: translateY(-3px);
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .product-card {
+      background: #24023d;
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 0 15px rgba(255, 99, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px rgba(255, 99, 255, 0.6);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px #b65cff;
+    }
+
+    .product-card h5 {
+      color: #ffb7ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: #e4d8ff;
+      margin-bottom: 15px;
+    }
+
+    .btn-buy {
+      background: linear-gradient(45deg, #ff3fb4, #a743ff);
+      color: white;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #ff66c4;
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        width: 90%;
+      }
+
+      #inp1 {
+        width: 70%;
+      }
+
+      .search-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 data-aos="fade-down">💖 Powder Collection</h1>
+
+     <input id="inp1" class="pro" type="search"
+        placeholder="Search products: facewash, sunscreen, lotion, foundation, face powder, lipgloss, lipstick"
+        onkeydown="if(event.key === 'Enter'){ onenter() }"><br> <br><br>
+
+  <a href="index.html" class="btn-home" data-aos="zoom-in">🏠 Back to Home</a>
+
+  <div class="product-grid">
+    <!-- 20 Powder Cards with your images -->
+    <div class="product-card" data-aos="zoom-in">
+      <img src="https://rivaj-uk.com/cdn/shop/products/High-Flawless-Face-Powder-RIOS-300.jpg?v=1756711954" alt="Powder 1">
+      <h5>High Flawless Face Powder</h5>
+      <p>Lightweight, smooth & matte finish for all skin types.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="60">
+      <img src="https://media.allure.com/photos/661979cf1c3d6499ce60e4f6/3:4/w_748%2Cc_limit/%2520Westman%2520Atelier%2520Vital%2520Pressed%2520Skincare%2520Powder.jpg" alt="Powder 2">
+      <h5>Westman Atelier Vital Pressed Powder</h5>
+      <p>Natural finish powder that enhances radiant skin.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="120">
+      <img src="https://img.drz.lazcdn.com/static/pk/p/28811a174b9ba8eff299b23f4211ada3.jpg_720x720q80.jpg" alt="Powder 3">
+      <h5>DRZ Compact Powder</h5>
+      <p>Long-lasting matte coverage for oily & combination skin.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="180">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1L_0EqhsLTl-pRw6yt4HvLPMwUSE4Gj5dwA&s" alt="Powder 4">
+      <h5>Translucent Setting Powder</h5>
+      <p>Invisible finish with smooth, silky touch.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="240">
+      <img src="https://s7d1.scene7.com/is/image/dolgen/dg-37585901-1" alt="Powder 5">
+      <h5>DG Pressed Powder</h5>
+      <p>Lightweight pressed powder for even skin tone.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+      <img src="https://static-01.daraz.pk/p/21a4712ec861d2fbe41fc23d1c98335f.jpg" alt="Powder 6">
+      <h5>Daraz Matte Powder</h5>
+      <p>Soft touch powder for natural matte finish.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="360">
+      <img src="https://c.ndtvimg.com/2021-10/np9r6ghg_powder_625x300_08_October_21.jpg" alt="Powder 7">
+      <h5>NDTV Setting Powder</h5>
+      <p>Fine pressed powder to control shine all day.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="420">
+      <img src="https://www.meoncosmetics.com/cdn/shop/files/01_ivory_a88102db-f0cf-442f-b987-07e97ae8d241.jpg?v=1750664045&width=1400" alt="Powder 8">
+      <h5>Meon Ivory Powder</h5>
+      <p>Soft matte touch and long-lasting coverage.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="480">
+      <img src="https://images.mamaearth.in/catalog/product/p/e/pearl_glow_white_bg.jpg?format=auto&width=400&height=400" alt="Powder 9">
+      <h5>Mamaearth Pearl Glow Powder</h5>
+      <p>Natural glow with oil control for all skin types.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="540">
+      <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1533846084-s2114098-main-zoom.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Powder 10">
+      <h5>Hearst Pressed Powder</h5>
+      <p>Fine silky texture with natural coverage.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="600">
+      <img src="https://rukminim2.flixcart.com/image/480/640/l4a7pu80/compact/b/6/i/15-100-hd-new-matte-finish-loose-powder-for-oily-skin-control-original-imagf856utqhky3p.jpeg?q=90" alt="Powder 11">
+      <h5>Flixcart Matte Loose Powder</h5>
+      <p>HD finish for flawless selfies.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="660">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG4kZU13-5nfFfcmHoKHjA98e66MoQxgOAYA&s" alt="Powder 12">
+      <h5>Translucent Glow Powder</h5>
+      <p>Perfect for natural & professional makeup.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="720">
+      <img src="https://swissbeauty.in/cdn/shop/files/SB-424_01Ivory_Translucent.jpg?v=1748632757&width=340" alt="Powder 13">
+      <h5>Swiss Beauty Translucent Powder</h5>
+      <p>Soft touch with oil control & smooth finish.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="780">
+      <img src="https://reana.pk/cdn/shop/products/ews_1eb8c341-0470-4cf8-be8f-c3df88284aee.jpg?v=1757059459" alt="Powder 14">
+      <h5>Reana Pressed Powder</h5>
+      <p>Velvety texture with long-lasting matte effect.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="840">
+      <img src="https://media.cnn.com/api/v1/images/stellar/prod/220812081738-best-setting-powder-mac.jpg?c=16x9&q=h_720,w_1280,c_fill" alt="Powder 15">
+      <h5>MAC Setting Powder</h5>
+      <p>Iconic powder for smooth finish & shine control.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="900">
+      <img src="https://www.cultbeauty.com/images?url=https://static.thcdn.com/productimg/original/15774898-9495199925546251.jpg&format=webp&auto=avif&width=640&height=640&fit=crop" alt="Powder 16">
+      <h5>Cult Beauty Powder</h5>
+      <p>Luxury finish with lightweight coverage.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="960">
+      <img src="https://www.dailylifeforever52.in/cdn/shop/files/WD001_1.png?v=1751603233" alt="Powder 17">
+      <h5>Dailylife Powder</h5>
+      <p>Long-lasting, matte & perfect for daily use.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1020">
+      <img src="https://cloudshopbd.com/wp-content/uploads/2025/01/WhatsApp-Image-2023-02-03-at-10.39.16-PM.jpeg" alt="Powder 18">
+      <h5>Cloud Shop Pressed Powder</h5>
+      <p>Oil control with soft, smooth finish.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1080">
+      <img src="https://www.thekindcollectiveaustralia.com/cdn/shop/files/5-in-1-pressed-powder.jpg?v=1720013596" alt="Powder 19">
+      <h5>Kind Collective Powder</h5>
+      <p>5-in-1 formula for perfect complexion.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1140">
+      <img src="https://www.bigw.com.au/medias/sys_master/images/images/hf5/h67/32525990363166.jpg" alt="Powder 20">
+      <h5>Big W Matte Powder</h5>
+      <p>Everyday use powder with natural finish.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000 });
+function onenter() {
+      const val = document.getElementById('inp1').value.toLowerCase().trim();
+      if (!val) { alert('Type a product (e.g. foundation, sunscreen, powder)'); return; }
+      if (val.includes('lipstick')) location.href = 'lipstick.html';
+      else if (val.includes('lotion')) location.href = 'lotion.html';
+      else if (val.includes('lipgloss')) location.href = 'lipgloss.html';
+      else if (val.includes('foundation')) location.href = 'foundation.html';
+      else if (val.includes('facewash')) location.href = 'facewash.html';
+      else if (val.includes('sunscreen')) location.href = 'sunscreen.html';
+      else if (val.includes('powder') || val.includes('pow')) {  alert('Showing powder products on this page.'); }
+      else alert('No matching product page found!');
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', onenter);
+    document.getElementById('inp1').addEventListener('keydown', function(e){ if(e.key === 'Enter') onenter(); });
+
+
+    const modalEl = document.getElementById('productModal');
+    const bsModal = new bootstrap.Modal(modalEl);
+    const modalTitle = modalEl.querySelector('.modal-title');
+    const modalImg = document.getElementById('modalImg');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalBuy = document.getElementById('modalBuy');
+
+    document.querySelectorAll('.product-grid .btn-buy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const title = btn.dataset.title || btn.parentElement.querySelector('h5').innerText;
+        const img = btn.dataset.img || btn.parentElement.querySelector('img').src;
+        const desc = btn.dataset.desc || btn.parentElement.querySelector('p').innerText;
+
+        modalTitle.innerText = title;
+        modalImg.src = img;
+        modalDesc.innerText = desc;
+
+
+        modalBuy.onclick = () => { alert('Proceeding to buy: ' + title);  };
+
+        bsModal.show();
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+

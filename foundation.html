@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>foundation Collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1a012c, #12001f, #0a0012);
+      color: #f9f6ff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #f6b7ff;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px #b65cff, 0 0 20px #c78bff;
+    }
+
+    .search-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    #inp1 {
+      width: 350px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      background: #2d0346;
+      color: white;
+      box-shadow: 0 0 10px #a743ff;
+      transition: all 0.3s ease;
+    }
+
+    #inp1:focus {
+      box-shadow: 0 0 20px #c17cff;
+    }
+
+    #searchBtn {
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      background: linear-gradient(45deg, #a743ff, #ff3fb4);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #searchBtn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #ff66c4;
+    }
+
+    .btn-home {
+      background: linear-gradient(45deg, #a743ff, #ff3fb4);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 10px #a743ff;
+      transition: all 0.3s ease;
+    }
+
+    .btn-home:hover {
+      box-shadow: 0 0 20px #ff3fb4;
+      transform: translateY(-3px);
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .product-card {
+      background: #24023d;
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 0 15px rgba(255, 99, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px rgba(255, 99, 255, 0.6);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px #b65cff;
+    }
+
+    .product-card h5 {
+      color: #ffb7ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: #e4d8ff;
+      margin-bottom: 15px;
+    }
+
+    .btn-buy {
+      background: linear-gradient(45deg, #ff3fb4, #a743ff);
+      color: white;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #ff66c4;
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        width: 90%;
+      }
+
+      #inp1 {
+        width: 70%;
+      }
+
+      .search-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 data-aos="fade-down">🌞 Foundation Collection</h1>
+
+  <div class="search-container" data-aos="fade-up">
+    <input id="inp1" type="search" placeholder="Search: facewash, powder, lotion..." />
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <a href="index.html" class="btn-home" data-aos="zoom-in">🏠 Back to Home</a>
+
+  <div class="product-grid">
+    <div class="product-card" data-aos="zoom-in">
+        <img src="https://pyxis.nymag.com/v1/imgs/d7e/18d/180d6154aa75931ea7013742d9632c655a-6----.rsquare.w600.jpg" alt="">
+        <h5>Maybelline Fit Me Matte + Poreless</h5>
+        <p>Medium coverage foundation for normal to oily skin.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://kiswa.pk/wp-content/uploads/2022/09/Fit-Me-Matte-And-Poreless-Foundation-at-best-price-in-Pakistan.jpg" alt="">
+        <h5>L’Oreal Infallible 24H Fresh Wear</h5>
+        <p>Long-lasting, breathable foundation with natural finish.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://lagirlpakistan.com/cdn/shop/products/GLM671_prod_img_640x_2x_6123744a-8540-41c2-864a-2fdd0f256223_1080x.jpg?v=1678892319" alt="">
+        <h5>MAC Studio Fix Fluid SPF 15</h5>
+        <p>Buildable full coverage foundation with matte finish.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://media.ulta.com/i/ulta/2309445?w=800&$ProductCardNeutralBGLight$&h=800&fmt=auto" alt="">
+        <h5>NARS Natural Radiant Longwear</h5>
+        <p>Radiant finish foundation that stays all day.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+        <img src="https://bestbuyworld.ph/cdn/shop/products/ProductImages-348.png?v=1672836402&width=1024" alt="">
+        <h5>Fenty Beauty Pro Filt’r Soft Matte</h5>
+        <p>Soft matte foundation available in wide shade range.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="500">
+        <img src="https://media6.ppl-media.com/mediafiles/blogs/maybelline_new_york_super_stay_24h_full_coverage_liquid_foundation_warm_nude_128_3_display_1568192328_0c839bab_33325fffdf.webp" alt="">
+        <h5>Clinique Even Better Makeup</h5>
+        <p>Lightweight foundation that evens out skin tone.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="600">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReRRV4Uij8UC2hvAmpsumJmitoqwB9LnX0wg&s" alt="">
+        <h5>Estée Lauder Double Wear Stay-in-Place</h5>
+        <p>Iconic long-wear foundation with flawless finish.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="700">
+        <img src="https://assets.ajio.com/medias/sys_master/root1/20250908/Anh0/68be65a28bfb9009ace593e9/-473Wx593H-4945167310-mediumsand03-MODEL.jpg" alt="">
+        <h5>Revlon ColorStay Makeup</h5>
+        <p>All-day wear foundation for normal/dry or combination/oily skin.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="800">
+        <img src="https://wwd.com/wp-content/uploads/2025/01/Anastasia-Foundation-Acne.jpg?w=1000" alt="">
+        <h5>Huda Beauty #FauxFilter</h5>
+        <p>High coverage foundation with creamy texture.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="900">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAA18yLm4awhLe3_h10qwjyX21AAOrVJ2a2NnrLTaeKn08nHJwMHDvpTQrgK301vNHSGU&usqp=CAU" alt="">
+        <h5>NYX Can't Stop Won't Stop</h5>
+        <p>Full coverage, waterproof foundation for matte look.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1000">
+        <img src="https://media.vogue.co.uk/photos/64e68c35ad5b90a336f18f45/3:4/w_748%2Cc_limit/Dior%2520Backstage%2520Face%2520and%2520Body.png" alt="">
+        <h5>Too Faced Born This Way</h5>
+        <p>Medium-to-full coverage foundation with natural finish.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1100">
+        <img src="https://www.elfcosmetics.co.uk/dw/image/v2/BBXC_PRD/on/demandware.static/-/Sites-elf-master/default/dw2aabd9eb/2022/HaloGlowLiquidFilter/82113_Halo_Glow_Liquid_Filter_Fair/82113_OpenA_R.jpg?sfrm=png&sw=700&q=90&strip=false" alt="">
+        <h5>Tarte Amazonian Clay 12-Hour</h5>
+        <p>Long-wear foundation that controls oil and shine.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1200">
+        <img src="https://m.media-amazon.com/images/I/61n26pyEEqL._UF1000,1000_QL80_.jpg" alt="">
+        <h5>Bobbi Brown Skin Long-Wear</h5>
+        <p>Medium coverage foundation for a natural skin look.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1300">
+        <img src="https://hudabeauty.com/dw/image/v2/BCNC_PRD/on/demandware.static/-/Sites-huda-master-catalog/default/dw460121fa/images/easy-blur/EASY-BLUR-FOUNDATION_PDP_EXTENSION_PACKSHOTS_FINAL_400G-MACCHIATO.jpg?sw=600&sh=600&sm=fit" alt="">
+        <h5>Laura Mercier Flawless Fusion</h5>
+        <p>Soft-matte foundation with buildable coverage.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1400">
+        <img src="https://en-chatelaine.mblycdn.com/ench/resized/2022/01/w767/best-dewy-foundations-loreal-true-match.jpg" alt="">
+        <h5>Dior Forever Skin Glow</h5>
+        <p>Long-lasting radiant finish foundation with SPF 35.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1500">
+        <img src="https://boots.scene7.com/is/image/Boots/10318885?op_sharpen=1" alt="">
+        <h5>MAC Face and Body Foundation</h5>
+        <p>Sheer, natural finish suitable for all skin types.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1600">
+        <img src="https://images.squarespace-cdn.com/content/v1/62a98ab3228a337fdf58fe76/bf90c326-1efd-4e92-b9f4-e47c00bdcc34/Laura+Mercier+Tinted+Moisturiser+Natural+Dewy.jpg" alt="">
+        <h5>Maybelline SuperStay Full Coverage</h5>
+        <p>Matte foundation that lasts up to 24 hours.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1700">
+        <img src="https://www.bassamfattouh.com/wp-content/uploads/2021/12/Group-92.png" alt="">
+        <h5>Charlotte Tilbury Airbrush Flawless</h5>
+        <p>Medium coverage foundation with radiant matte finish.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1800">
+        <img src="https://publish.purewow.net/wp-content/uploads/sites/2/2023/03/best-foundations-for-dark-skin-huda-beauty-foundation.jpg?fit=680%2C400" alt="">
+        <h5>Giorgio Armani Luminous Silk</h5>
+        <p>Iconic radiant foundation for smooth flawless skin.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1900">
+        <img src="https://media.glamourmagazine.co.uk/photos/635fb7103ad688a46fdde93b/master/w_320%2Cc_limit/FOUNDATION%2520BLACK%2520SKIN%2520311022%2520241068566.jpg" alt="">
+        <h5>Clinique Beyond Perfecting</h5>
+        <p>Full coverage foundation + concealer for all-day wear.</p>
+        <button class="btn-buy">Buy Now</button>
+    </div>
+</div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    function onenter() {
+      let val = document.getElementById("inp1").value.toLowerCase();
+      if (val.includes("powder")) location.href = "powder.html";
+      else if (val.includes("lotion")) location.href = "lotion.html";
+      else if (val.includes("lipstick")) location.href = "lipstick.html";
+      else if (val.includes("foundation")) location.href = "foundation.html";
+      else if (val.includes("facewash")) location.href = "facewash.html";
+      else if (val.includes("sunscreen")) location.href = "sunscreen.html";
+      else alert("No matching product page found!");
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", onenter);
+    document.getElementById("inp1").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") onenter();
+    });
+  </script>
+</body>
+</html>

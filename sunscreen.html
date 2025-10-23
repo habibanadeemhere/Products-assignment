@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunscreen Collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1a012c, #12001f, #0a0012);
+      color: #f9f6ff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #f6b7ff;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px #b65cff, 0 0 20px #c78bff;
+    }
+
+    .search-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    #inp1 {
+      width: 350px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      background: #2d0346;
+      color: white;
+      box-shadow: 0 0 10px #a743ff;
+      transition: all 0.3s ease;
+    }
+
+    #inp1:focus {
+      box-shadow: 0 0 20px #c17cff;
+    }
+
+    #searchBtn {
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      background: linear-gradient(45deg, #a743ff, #ff3fb4);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #searchBtn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #ff66c4;
+    }
+
+    .btn-home {
+      background: linear-gradient(45deg, #a743ff, #ff3fb4);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 10px #a743ff;
+      transition: all 0.3s ease;
+    }
+
+    .btn-home:hover {
+      box-shadow: 0 0 20px #ff3fb4;
+      transform: translateY(-3px);
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .product-card {
+      background: #24023d;
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 0 15px rgba(255, 99, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px rgba(255, 99, 255, 0.6);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px #b65cff;
+    }
+
+    .product-card h5 {
+      color: #ffb7ff;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: #e4d8ff;
+      margin-bottom: 15px;
+    }
+
+    .btn-buy {
+      background: linear-gradient(45deg, #ff3fb4, #a743ff);
+      color: white;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px #ff66c4;
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        width: 90%;
+      }
+
+      #inp1 {
+        width: 70%;
+      }
+
+      .search-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 data-aos="fade-down">🌞 Sunscreen Collection</h1>
+
+  <div class="search-container" data-aos="fade-up">
+    <input id="inp1" type="search" placeholder="Search: facewash, powder, lotion..." />
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <a href="index.html" class="btn-home" data-aos="zoom-in">🏠 Back to Home</a>
+
+  <div class="product-grid">
+    <div class="product-card" data-aos="zoom-in">
+
+            <img src="https://goldenpearl.com.pk/cdn/shop/files/SB-90-001.jpg?v=1757392507" alt="">
+
+            <h5>Neutrogena Ultra Sheer SPF 50+</h5>
+
+            <p>Non-greasy & water-resistant sunscreen with soft matte finish.</p>
+
+            <button class="btn-buy">Buy Now</button>
+
+        </div>
+
+
+
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+
+            <img src="https://thejade.pk/cdn/shop/products/jade-mineral-sunscreen-helio-pro-spf50-395632.jpg?v=1738668144"
+
+                alt="">
+
+            <h5>Jade Mineral Sunscreen</h5>
+
+            <p>High protection with natural minerals & smooth texture.</p>
+
+            <button class="btn-buy">Buy Now</button>
+
+        </div>
+
+
+
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+
+            <img src="https://accufixcosmetics.com/cdn/shop/files/1_43e793e8-5696-4445-a9d7-0e51e85e32e9.jpg?v=1743160885"
+
+                alt="">
+
+            <h5>Biore UV Aqua Rich</h5>
+
+            <p>Hydrating, light-weight, and perfect under makeup.</p>
+
+            <button class="btn-buy">Buy Now</button>
+
+        </div>
+
+
+
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+
+            <img src="https://skinstash.pk/cdn/shop/files/neutrogenaspf70.png?v=1699451767&width=1946" alt="">
+
+            <h5>Vaseline Healthy White SPF 24</h5>
+
+            <p>Sun protection + fairness cream with vitamin B3.</p>
+
+            <button class="btn-buy">Buy Now</button>
+
+        </div>
+
+
+
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+
+            <img src="https://theneeds.pk/cdn/shop/files/Sunscreen_Cream_SPF.jpg?v=1754908380" alt="">
+
+            <h5>Lotus Herbals Safe Sun</h5>
+
+            <p>Natural UVA/UVB protection with long-lasting hydration.</p>
+
+            <button class="btn-buy">Buy Now</button>
+
+        </div>
+
+
+
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="500">
+
+            <img src="https://cudrovaspazio.com/cdn/shop/files/Best_sunscreen_in_Pakistan.png?crop=center&height=2252&v=1739162350&width=2083"
+
+                alt="">
+
+            <h5>Face Shop Natural Sun</h5>
+
+            <p>Moisturizing sunscreen with a natural radiant finish.</p>
+
+            <button class="btn-buy">Buy Now</button>
+
+        </div>
+
+
+
+        <div class="product-card"><img src="https://conaturalintl.com/cdn/shop/files/sunblock.tube.jpg?v=1751009144">
+
+            <h5>Aveeno SPF 50</h5>
+
+            <p>Gentle daily use sunscreen with oat extract.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://neuederma.com/cdn/shop/files/sunscreen-suncreen-gel-spf-50-neue-589040.jpg?v=1754045763&width=1946">
+
+            <h5>Kaya Daily Use SPF 35</h5>
+
+            <p>Non-sticky, water-resistant protection.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://www.dotandkey.com/cdn/shop/files/VitaminCSunscreenListing1.jpg?v=1745308871&width=360">
+
+            <h5>L’Oreal UV Defender</h5>
+
+            <p>Anti-aging + sun protection cream.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://m.media-amazon.com/images/I/610JZURd5NL._UF1000,1000_QL80_.jpg">
+
+            <h5>Nivea Sun Protect</h5>
+
+            <p>Deeply moisturizing and water-resistant.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://www.mamaorganic.pk/cdn/shop/products/Best3in1DailySunscreen80ml.jpg?v=1680092582">
+
+            <h5>Banana Boat SPF 100</h5>
+
+            <p>Extreme protection for outdoor use.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://static.beautytocare.com/cdn-cgi/image/width=1600,height=1600,f=auto/media/catalog/product//g/a/garnier-ambre-solaire-sensitive-advanced-sun-cream-spf50-400ml.png">
+
+            <h5>VLCC Matte SPF 30</h5>
+
+            <p>Matte finish with natural extracts.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://sabbskin.pk/cdn/shop/files/Sunblock_2-min.jpg?v=1753791172&width=4245">
+
+            <h5>SunKiss Glow SPF 50</h5>
+
+            <p>Shimmer glow with high protection.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://plumgoodness.com/cdn/shop/files/1_4a771040-aea8-4157-9b3a-6b806567bd6d.webp?v=1758396077&width=460">
+
+            <h5>Olay Sun Tone SPF 40</h5>
+
+            <p>Brightens skin tone & protects UV rays.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://plumgoodness.com/cdn/shop/files/1_bea13eb6-7ece-4c60-80e2-8773b80b9d7e.jpg?v=1743496852&width=460">
+
+            <h5>Conatural SPF 60</h5>
+
+            <p>Organic sunscreen for sensitive skin.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://media6.ppl-media.com/tr:h-235,w-235,c-at_max,dpr-2/static/img/product/395798/plum-2-percentage-niacinamide-sunscreen-spf-50-pa-with-rice-water-4-hrs-water-resistance-3x-tan-reduction-and-brightens-no-white-cast-lightweight-non-sticky-dermatologically-tested-all-skin-types-women-and-men-100-percentage-vegan-80-g_11_display_1751525429_578c8366.jpg">
+
+            <h5>GlowSun Hydrating SPF 50</h5>
+
+            <p>Moisture-lock formula for glowing skin.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://vincecare.com/cdn/shop/files/sunblock-35.jpg?v=1755329613">
+
+            <h5>Neon SPF 45</h5>
+
+            <p>Modern, smooth & shine-free texture.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://ultraviolette.co.uk/cdn/shop/files/53.png?v=1736920749&width=810">
+
+            <h5>SunMate SPF 55</h5>
+
+            <p>Fast-absorbing formula with aloe essence.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://media6.ppl-media.com/tr:h-750,w-750,c-at_max/static/img/product/231356/lotus-herbals-matte-look-sun-block-spf-40-100-g-14-37_2_display_1643971345_6dcec418.jpg">
+
+            <h5>GlowShield SPF 50+</h5>
+
+            <p>Shield your skin with vitamin E defense.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+        <div class="product-card"><img src="https://www.rollingstone.com/wp-content/uploads/2021/10/Neutrogena.jpg">
+
+            <h5>Herbal Sun SPF 30</h5>
+
+            <p>Natural & non-irritating daily protection.</p><button class="btn-buy">Buy Now</button>
+
+        </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    function onenter() {
+      let val = document.getElementById("inp1").value.toLowerCase();
+      if (val.includes("powder")) location.href = "powder.html";
+      else if (val.includes("lotion")) location.href = "lotion.html";
+      else if (val.includes("lipstick")) location.href = "lipstick.html";
+      else if (val.includes("foundation")) location.href = "foundation.html";
+      else if (val.includes("facewash")) location.href = "facewash.html";
+      else if (val.includes("sunscreen")) location.href = "sunscreen.html";
+      else alert("No matching product page found!");
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", onenter);
+    document.getElementById("inp1").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") onenter();
+    });
+  </script>
+</body>
+</html>

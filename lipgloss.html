@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lipgloss Collection</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #0f0f1a;
+      --bg2: #1b1b2f;
+      --accent1: #ff66b2;
+      --accent2: #ff99cc;
+      --card1: #1c1c2b;
+      --card2: #2b2b45;
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at top left, #180025 0%, #0b0011 50%, #050006 100%);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container-page{
+      max-width:1200px;
+      margin:0 auto;
+      padding:36px 20px 80px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    .search-wrap{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      margin-bottom:14px;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .search-field{
+      width:360px;
+      max-width:86%;
+      padding:12px 16px;
+      border-radius:999px;
+      border: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(183, 67, 255, 0.06), inset 0 1px 0 rgba(255,255,255,0.02);
+      outline: none;
+      transition: box-shadow .18s ease, transform .08s ease;
+    }
+    .search-field:focus{ box-shadow: 0 8px 30px rgba(183,67,255,0.12); transform: translateY(-2px); }
+
+    .search-btn{
+      padding:10px 20px;
+      border-radius:28px;
+      border: none;
+      cursor:pointer;
+      font-weight:700;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(255,102,178,0.16);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .search-btn:hover{ transform: translateY(-4px); box-shadow: 0 14px 40px rgba(255,102,178,0.22); }
+
+  
+    h1.page-title{
+      margin: 8px 0 18px;
+      text-align:center;
+      font-size:2.6rem;
+      line-height:1;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2),#ffd4f0);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      letter-spacing:0.6px;
+      font-weight:700;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+
+   
+    .btn-home{
+      display:inline-block;
+      margin-bottom:20px;
+      padding:10px 22px;
+      border-radius:28px;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 10px 30px rgba(183,67,255,0.12);
+    }
+    .btn-home:hover{ transform: translateY(-3px); }
+
+
+    .product-grid{
+      width:100%;
+      display:grid;
+      gap:22px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top:18px;
+    }
+
+    .product-card{
+      background: linear-gradient(180deg, var(--card1), var(--card2));
+      border-radius:16px;
+      padding:14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 6px 18px rgba(183,67,255,0.06);
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .product-card:hover{
+      transform: translateY(-12px);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.6), 0 10px 40px rgba(183,67,255,0.12);
+    }
+
+    .product-card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      border-radius:12px;
+      margin-bottom:12px;
+      box-shadow: 0 6px 22px rgba(183,67,255,0.06);
+      transition: transform .45s ease;
+    }
+    .product-card:hover img{ transform: scale(1.06) rotate(-0.5deg); }
+
+    .product-card h5{
+      color:#ffd4f0;
+      margin:8px 0 6px;
+      font-size:1.05rem;
+      min-height:44px;
+    }
+    .product-card p{
+      color: #edddf6;
+      font-size:0.90rem;
+      margin:0 0 12px;
+      min-height:36px;
+    }
+
+    .btn-buy{
+      padding:8px 18px;
+      border-radius:20px;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(45deg,#ff3fb4,#a743ff);
+      color:#fff;
+      font-weight:700;
+      box-shadow: 0 10px 20px rgba(255,63,180,0.12);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-buy:hover{ transform: translateY(-4px); box-shadow: 0 18px 36px rgba(167,67,255,0.18); }
+
+
+    .modal-content{
+      background: linear-gradient(180deg,#14121a,#241433);
+      color: #fff;
+      border-radius:12px;
+      border:none;
+    }
+    .modal-header{ border-bottom:none; }
+    .modal-body img{ width:100%; height:220px; object-fit:cover; border-radius:10px; margin-bottom:12px; }
+    .modal-title{ color:#ffd4f0; font-weight:700; }
+
+    @media (max-width:640px){
+      h1.page-title{ font-size:1.8rem; margin-top:6px; }
+      .product-card img{ height:160px; }
+      .search-field{ width:70%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-page" data-aos="fade-in">
+
+ <h1 class="page-title" data-aos="fade-down">💋 Lip Gloss Collection</h1>
+ 
+    <div class="search-wrap" data-aos="fade-down">
+      <input id="inp1" class="search-field" type="search" placeholder="Search products: lipgloss, lipstick, foundation, facewash..." />
+      <button id="searchBtn" class="search-btn">Search</button>
+    </div>
+
+   
+
+    <a href="index.html" class="btn-home" data-aos="zoom-in">🏠 Back to Home</a>
+
+
+    <div class="product-grid" id="productGrid">
+
+      <!-- 1 -->
+      <div class="product-card" data-aos="zoom-in">
+        <img src="https://springs.com.pk/cdn/shop/products/6902395723073.png?v=1747861507" alt="Fenty Gloss Bomb">
+        <h5>Fenty Beauty Gloss Bomb</h5>
+        <p>High-shine, non-sticky gloss with universal shimmer & hydration.</p>
+        <button class="btn-buy" data-title="Fenty Beauty Gloss Bomb" data-img="https://springs.com.pk/cdn/shop/products/6902395723073.png?v=1747861507" data-desc="High-shine, non-sticky gloss with universal shimmer & hydration.">Buy Now</button>
+      </div>
+
+      <!-- 2 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="60">
+        <img src="https://rivaj-uk.com/cdn/shop/products/supperreducekb-min.jpg?v=1745997677&width=320" alt="NYX Butter Gloss">
+        <h5>NYX Butter Gloss</h5>
+        <p>Creamy, buttery texture with lightweight color and subtle shine.</p>
+        <button class="btn-buy" data-title="NYX Butter Gloss" data-img="https://rivaj-uk.com/cdn/shop/products/supperreducekb-min.jpg?v=1745997677&width=320" data-desc="Creamy, buttery texture with lightweight color and subtle shine.">Buy Now</button>
+      </div>
+
+      <!-- 3 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="120">
+        <img src="https://wwd.com/wp-content/uploads/2025/05/Kiko-Best-Drugstore-Lip-Gloss.png?w=1000" alt="Dior Addict Lip Maximizer">
+        <h5>Dior Addict Lip Maximizer</h5>
+        <p>Hyaluronic acid-infused gloss that plumps and gives dewy shine.</p>
+        <button class="btn-buy" data-title="Dior Addict Lip Maximizer" data-img="https://wwd.com/wp-content/uploads/2025/05/Kiko-Best-Drugstore-Lip-Gloss.png?w=1000" data-desc="Hyaluronic acid-infused gloss that plumps and gives dewy shine.">Buy Now</button>
+      </div>
+
+      <!-- 4 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="180">
+        <img src="https://m.media-amazon.com/images/I/31liSVzn7fL._SR290,290_.jpg" alt="Maybelline Lifter Gloss">
+        <h5>Maybelline Lifter Gloss</h5>
+        <p>Plumping gloss with hyaluronic acid for hydrated, fuller-looking lips.</p>
+        <button class="btn-buy" data-title="Maybelline Lifter Gloss" data-img="https://m.media-amazon.com/images/I/31liSVzn7fL._SR290,290_.jpg" data-desc="Plumping gloss with hyaluronic acid for hydrated, fuller-looking lips.">Buy Now</button>
+      </div>
+
+      <!-- 5 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="240">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBinzB0qrSO6eN6ROVPTB7N0VZPteLR7sVZpsv0p0v66vXBV3CWTtCA9NNbrXYiPKnR_s&usqp=CAU" alt="Too Faced Lip Injection">
+        <h5>Too Faced Lip Injection Extreme</h5>
+        <p>Instant lip plumper with glossy shine and visible volume results.</p>
+        <button class="btn-buy" data-title="Too Faced Lip Injection" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBinzB0qrSO6eN6ROVPTB7N0VZPteLR7sVZpsv0p0v66vXBV3CWTtCA9NNbrXYiPKnR_s&usqp=CAU" data-desc="Instant lip plumper with glossy shine and visible volume results.">Buy Now</button>
+      </div>
+
+      <!-- 6 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://pyxis.nymag.com/v1/imgs/d47/058/5baaaf5c53efeefe218a76d532486f635c-sephora-collection-cream-lip-stain-in-01.rsquare.w600.jpg" alt="Glossier Lip Gloss">
+        <h5>Glossier Lip Gloss</h5>
+        <p>Crystal-clear glass-like gloss that smooths and shines without stickiness.</p>
+        <button class="btn-buy" data-title="Glossier Lip Gloss" data-img="https://pyxis.nymag.com/v1/imgs/d47/058/5baaaf5c53efeefe218a76d532486f635c-sephora-collection-cream-lip-stain-in-01.rsquare.w600.jpg" data-desc="Crystal-clear glass-like gloss that smooths and shines without stickiness.">Buy Now</button>
+      </div>
+
+      <!-- 7 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="360">
+        <img src="https://blog.ipsy.com/_next/image?url=https://images.ctfassets.net/daem4o9l2hfd/3yHDPUCpkX1DiePoeojdPM/623ae43dccd299280e8b29d0c6e8df39/best-lip-gloss-01.jpg&w=3840&q=75" alt="Revlon Super Lustrous Lip Gloss">
+        <h5>Revlon Super Lustrous</h5>
+        <p>High-shine, moisturizing gloss with rich pigmentation and comfort wear.</p>
+        <button class="btn-buy" data-title="Revlon Super Lustrous" data-img="https://blog.ipsy.com/_next/image?url=https://images.ctfassets.net/daem4o9l2hfd/3yHDPUCpkX1DiePoeojdPM/623ae43dccd299280e8b29d0c6e8df39/best-lip-gloss-01.jpg&w=3840&q=75" data-desc="High-shine, moisturizing gloss with rich pigmentation and comfort wear.">Buy Now</button>
+      </div>
+
+      <!-- 8 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="420">
+        <img src="https://res.cloudinary.com/dxxvmvvyj/image/upload/t_ahlens-transformations/c_fit,w_3840/f_auto/q_auto/v1/products/06/89/30/0689304190619_2.jpg?_a=BAVAZGID0" alt="Rare Beauty Glossy Balm">
+        <h5>Rare Beauty Glossy Balm</h5>
+        <p>Comfortable gloss-balm hybrid with gentle tint and glossy finish.</p>
+        <button class="btn-buy" data-title="Rare Beauty Glossy Balm" data-img="https://res.cloudinary.com/dxxvmvvyj/image/upload/t_ahlens-transformations/c_fit,w_3840/f_auto/q_auto/v1/products/06/89/30/0689304190619_2.jpg?_a=BAVAZGID0" data-desc="Comfortable gloss-balm hybrid with gentle tint and glossy finish.">Buy Now</button>
+      </div>
+
+      <!-- 9 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="480">
+        <img src="https://blog.ipsy.com/_next/image?url=https://images.ctfassets.net/daem4o9l2hfd/5psX5YwboH0eqMr0spUzTP/c26ffdafc241d6262e5f5cf2f06a1c43/best-lip-gloss-03.jpg&w=3840&q=75" alt="Huda Beauty Silk Balm">
+        <h5>Huda Beauty Silk Balm</h5>
+        <p>Silky gloss that nourishes and gives a plush reflective shine.</p>
+        <button class="btn-buy" data-title="Huda Beauty Silk Balm" data-img="https://blog.ipsy.com/_next/image?url=https://images.ctfassets.net/daem4o9l2hfd/5psX5YwboH0eqMr0spUzTP/c26ffdafc241d6262e5f5cf2f06a1c43/best-lip-gloss-03.jpg&w=3840&q=75" data-desc="Silky gloss that nourishes and gives a plush reflective shine.">Buy Now</button>
+      </div>
+
+      <!-- 10 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="540">
+        <img src="https://img01.ztat.net/article/spp-media-p1/09eb405db933456db95f1473161d3774/00cc44df816e46269d5158f81e73ec09.jpg?imwidth=1800&filter=packshot" alt="Kylie High Gloss">
+        <h5>Kylie High Gloss</h5>
+        <p>Ultra-glossy finish with light shimmer and cushiony texture.</p>
+        <button class="btn-buy" data-title="Kylie High Gloss" data-img="https://img01.ztat.net/article/spp-media-p1/09eb405db933456db95f1473161d3774/00cc44df816e46269d5158f81e73ec09.jpg?imwidth=1800&filter=packshot" data-desc="Ultra-glossy finish with light shimmer and cushiony texture.">Buy Now</button>
+      </div>
+
+      <!-- 11 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="600">
+        <img src="https://media.istockphoto.com/id/2176615321/photo/open-tube-of-pink-lip-gloss-and-wand-brush.jpg?s=612x612&w=0&k=20&c=b8yOF5axn5WPrTYMfnKlktD7sDGnCetOF8JKcbvETF8=" alt="Sephora Volume Gloss">
+        <h5>Sephora Outrageous Volume Gloss</h5>
+        <p>Plumping gloss formula that delivers instant volume and high shine.</p>
+        <button class="btn-buy" data-title="Sephora Volume Gloss" data-img="https://media.istockphoto.com/id/2176615321/photo/open-tube-of-pink-lip-gloss-and-wand-brush.jpg?s=612x612&w=0&k=20&c=b8yOF5axn5WPrTYMfnKlktD7sDGnCetOF8JKcbvETF8=" data-desc="Plumping gloss formula that delivers instant volume and high shine.">Buy Now</button>
+      </div>
+
+      <!-- 12 -->
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="660">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-lpoJ_LjizmaOY9vvLKkRWITa34eQFU0uS1n5TSpH_ynNT-KarxbXacAlYojxBJ7V1k&usqp=CAU" alt="e.l.f. Lip Lacquer">
+        <h5>e.l.f. Lip Lacquer</h5>
+        <p>Affordable high-shine lacquer enriched with vitamin E for softness.</p>
+        <button class="btn-buy" data-title="e.l.f. Lip Lacquer" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-lpoJ_LjizmaOY9vvLKkRWITa34eQFU0uS1n5TSpH_ynNT-KarxbXacAlYojxBJ7V1k&usqp=CAU" data-desc="Affordable high-shine lacquer enriched with vitamin E for softness.">Buy Now</button>
+      </div>
+
+      <div class="product-card" data-aos="zoom-in" data-aos-delay="720">
+  <img src="https://m.media-amazon.com/images/I/71tfPdkL%2BcL._AC_UF1000,1000_QL80_.jpg" alt="Clarins Lip Comfort Oil">
+  <h5>Clarins Lip Comfort Oil</h5>
+  <p>Gloss-oil hybrid that nourishes, gives shine & enhances natural lip color.</p>
+  <button class="btn-buy" data-title="Clarins Lip Comfort Oil" data-img="https://m.media-amazon.com/images/I/71tfPdkL%2BcL._AC_UF1000,1000_QL80_.jpg" data-desc="Gloss-oil hybrid that nourishes, gives shine & enhances natural lip color.">Buy Now</button>
+</div>
+
+<!-- 15 -->
+<div class="product-card" data-aos="zoom-in" data-aos-delay="780">
+  <img src="https://cdn11.bigcommerce.com/s-neo29sbo9q/images/stencil/1280x1280/products/9459/29063/1122B64-WB__83206.1755011204.jpg?c=2" alt="MAC Lipglass">
+  <h5>MAC Lipglass</h5>
+  <p>Classic glassy shine with intense pigment options for every look.</p>
+  <button class="btn-buy" data-title="MAC Lipglass" data-img="https://cdn11.bigcommerce.com/s-neo29sbo9q/images/stencil/1280x1280/products/9459/29063/1122B64-WB__83206.1755011204.jpg?c=2" data-desc="Classic glassy shine with intense pigment options for every look.">Buy Now</button>
+</div>
+
+<!-- 16 -->
+<div class="product-card" data-aos="zoom-in" data-aos-delay="840">
+  <img src="https://cdn.shopify.com/s/files/1/0253/9195/6049/products/Luxury-Lip-Oil-Saint-Jane-Beauty-1664322296.jpg?v=1664322499" alt="Charlotte Tilbury Collagen Lip Bath">
+  <h5>Charlotte Tilbury Collagen Lip Bath</h5>
+  <p>Hydrating, collagen-boosting gloss for plumper-looking lips and glow.</p>
+  <button class="btn-buy" data-title="Charlotte Tilbury Collagen Lip Bath" data-img="https://cdn.shopify.com/s/files/1/0253/9195/6049/products/Luxury-Lip-Oil-Saint-Jane-Beauty-1664322296.jpg?v=1664322499" data-desc="Hydrating, collagen-boosting gloss for plumper-looking lips and glow.">Buy Now</button>
+</div>
+
+<!-- 17 -->
+<div class="product-card" data-aos="zoom-in" data-aos-delay="900">
+  <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1728913720-lancome-670d21288ba3c.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Dior Lip Glow Oil">
+  <h5>Dior Lip Glow Oil</h5>
+  <p>Glossy oil that enhances natural color, hydrates and adds mirror shine.</p>
+  <button class="btn-buy" data-title="Dior Lip Glow Oil" data-img="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1728913720-lancome-670d21288ba3c.jpg?crop=1xw:1xh;center,top&resize=980:*" data-desc="Glossy oil that enhances natural color, hydrates and adds mirror shine.">Buy Now</button>
+</div>
+
+<!-- 18 -->
+<div class="product-card" data-aos="zoom-in" data-aos-delay="960">
+  <img src="https://www.cosmeticpackagingnow.com/cdn/shop/files/cosmetic-packaging-now-llc-lip-gloss-vibe-pcr-lip-gloss-container-glossy-black-cap-with-clear-bottle-37677718077638.jpg?v=1725333278&width=2048" alt="Pat McGrath LUST Gloss">
+  <h5>Pat McGrath LUST Gloss</h5>
+  <p>Multi-dimensional shimmer gloss with ultra-rich reflective shine.</p>
+  <button class="btn-buy" data-title="Pat McGrath LUST Gloss" data-img="https://www.cosmeticpackagingnow.com/cdn/shop/files/cosmetic-packaging-now-llc-lip-gloss-vibe-pcr-lip-gloss-container-glossy-black-cap-with-clear-bottle-37677718077638.jpg?v=1725333278&width=2048" data-desc="Multi-dimensional shimmer gloss with ultra-rich reflective shine.">Buy Now</button>
+</div>
+
+<!-- 19 -->
+<div class="product-card" data-aos="zoom-in" data-aos-delay="1080">
+  <img src="https://runwayroguebeauty.com/cdn/shop/files/Lip-Gloss-Purple-Haze-lip-crop-1x1-SFW.jpg?v=1693248252" alt="Rare Beauty Lip Soufflé Gloss">
+  <h5>Rare Beauty Lip Soufflé Gloss</h5>
+  <p>Velvety gloss with soft tint and dewy finish for everyday comfort.</p>
+  <button class="btn-buy" data-title="Rare Beauty Lip Soufflé Gloss" data-img="https://runwayroguebeauty.com/cdn/shop/files/Lip-Gloss-Purple-Haze-lip-crop-1x1-SFW.jpg?v=1693248252" data-desc="Velvety gloss with soft tint and dewy finish for everyday comfort.">Buy Now</button>
+</div>
+
+<!-- 20 -->
+<div class="product-card" data-aos="zoom-in" data-aos-delay="1140">
+  <img src="https://assets.vogue.com/photos/6732261bc0763525a11627ad/3:4/w_748%2Cc_limit/1%2520(9).jpg" alt="Laneige Glowy Lip Balm">
+  <h5>Laneige Glowy Lip Balm</h5>
+  <p>Hydrating gloss-balm with fruity scent, sheer tint and glossy finish.</p>
+  <button class="btn-buy" data-title="Laneige Glowy Lip Balm" data-img="https://assets.vogue.com/photos/6732261bc0763525a11627ad/3:4/w_748%2Cc_limit/1%2520(9).jpg" data-desc="Hydrating gloss-balm with fruity scent, sheer tint and glossy finish.">Buy Now</button>
+</div>
+    </div> 
+
+  </div> 
+
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title"></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="" alt="" id="modalImg">
+          <p id="modalDesc" style="margin-top:10px;color:#eee;"></p>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:14px;">
+            <button id="modalBuy" class="btn-buy">Buy Now</button>
+            <button class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once:true, duration:800, easing:'ease-in-out' });
+
+
+    function onenter() {
+      const val = document.getElementById('inp1').value.toLowerCase().trim();
+      if (!val) { alert('Type a product (e.g. foundation, sunscreen, powder)'); return; }
+      if (val.includes('powder')) location.href = 'powder.html';
+      else if (val.includes('lotion')) location.href = 'lotion.html';
+      else if (val.includes('lipstick')) location.href = 'lipstick.html';
+      else if (val.includes('foundation')) location.href = 'foundation.html';
+      else if (val.includes('facewash')) location.href = 'facewash.html';
+      else if (val.includes('sunscreen')) location.href = 'sunscreen.html';
+      else if (val.includes('lipgloss') || val.includes('gloss')) { /* stay here or show message */ alert('Showing lipgloss products on this page.'); }
+      else alert('No matching product page found!');
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', onenter);
+    document.getElementById('inp1').addEventListener('keydown', function(e){ if(e.key === 'Enter') onenter(); });
+
+
+    const modalEl = document.getElementById('productModal');
+    const bsModal = new bootstrap.Modal(modalEl);
+    const modalTitle = modalEl.querySelector('.modal-title');
+    const modalImg = document.getElementById('modalImg');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalBuy = document.getElementById('modalBuy');
+
+    document.querySelectorAll('.product-grid .btn-buy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const title = btn.dataset.title || btn.parentElement.querySelector('h5').innerText;
+        const img = btn.dataset.img || btn.parentElement.querySelector('img').src;
+        const desc = btn.dataset.desc || btn.parentElement.querySelector('p').innerText;
+
+        modalTitle.innerText = title;
+        modalImg.src = img;
+        modalDesc.innerText = desc;
+
+
+        modalBuy.onclick = () => { alert('Proceeding to buy: ' + title);  };
+
+        bsModal.show();
+      });
+    });
+  </script>
+</body>
+</html>

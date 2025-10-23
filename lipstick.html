@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lipstick Collection</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff4d88;
+      margin-bottom: 10px;
+    }
+
+    .btn-home {
+      display: inline-block;
+      background: #ff4d88;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-home:hover {
+      background: #ff1a66;
+      transform: scale(1.05);
+    }
+
+    /* Search box */
+    .search-container {
+      margin: 20px auto 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-container input {
+      width: 280px;
+      padding: 10px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .search-container button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d88;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-container button:hover {
+      background: #ff1a66;
+      transform: scale(1.05);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .product-card {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 10px rgba(255, 77, 136, 0.3);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(255, 77, 136, 0.6);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .product-card h5 {
+      color: #ff66a3;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .btn-buy {
+      background: #ff4d88;
+      border: none;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-buy:hover {
+      background: #ff1a66;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      .product-card img {
+        height: 200px;
+      }
+    }
+    .search-btn{
+      padding:10px 20px;
+      border-radius:28px;
+      border: none;
+      cursor:pointer;
+      font-weight:700;
+      background: linear-gradient(#ff1a66,black);
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(240, 87, 163, 0.16);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .search-btn:hover{ transform: translateY(-4px); box-shadow: 0 14px 40px rgba(255,102,178,0.22); }
+
+  
+  </style>
+</head>
+<body>
+
+  <h1 data-aos="fade-down">💄 Lipstick Collection</h1>
+  <a href="index.html" class="btn-home">🏠 Back to Home</a><br><br>
+
+    <div class="search-wrap" data-aos="fade-down">
+      <input id="inp1" class="search-field" type="search" placeholder="Search products: lipgloss, lipstick, foundation, facewash..." />
+      <button id="searchBtn" class="search-btn">Search</button>
+    </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+      <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1722276747-merit-signature-lip-lightweight-matte-lipstick-66a7db867e691.jpg?crop=1xw:1xh;center,top&resize=980:*" alt="Lipstick 1">
+      <h5>Merit Signature Lipstick</h5>
+      <p>Lightweight matte lipstick with a soft finish for everyday elegance.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="160">
+      <img src="https://cdn.shopify.com/s/files/1/0587/0531/3990/files/mac_sku_NY9N37_3000x3000_0S_480x480.png?v=1747224362" alt="MAC Lipstick">
+      <h5>MAC Lipstick</h5>
+      <p>Rich creamy texture and iconic shades perfect for any occasion.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="220">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS16v5M2ERUvkrMYGY0fYmSTnTu0dCbYnX-OA&s" alt="Lipstick 3">
+      <h5>Revlon Super Lustrous</h5>
+      <p>Classic creamy lipstick with vibrant color and moisturizing shine.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="280">
+      <img src="https://cdn.mos.cms.futurecdn.net/whowhatwear/posts/291326/best-lipstick-brands-291326-1611800734843-main.jpg" alt="Lipstick 4">
+      <h5>Dior Rouge Lipstick</h5>
+      <p>Luxurious long-wear lipstick with an intense satin finish.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="340">
+      <img src="https://rakanaa.pk/cdn/shop/products/338742_0.jpg?v=1633946282" alt="Lipstick 5">
+      <h5>Chanel Rouge Allure</h5>
+      <p>Elegant, hydrating lipstick delivering bold color and shine.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+      <img src="https://ruperhat.com/wp-content/uploads/2021/08/LAFZ-Halal-Velvet-Matte-Lipstick-Plush-Pink-324x324.webp" alt="Lipstick 6">
+      <h5>Lafz Velvet Matte</h5>
+      <p>Halal-certified velvet matte lipstick with intense pigmentation.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="460">
+      <img src="https://rakanaa.pk/cdn/shop/products/485925_1.jpg?v=1667288398" alt="Lipstick 7">
+      <h5>Huda Beauty Power Bullet</h5>
+      <p>Powerful color payoff with a comfortable matte texture.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="520">
+      <img src="https://wwd.com/wp-content/uploads/2024/01/best-pink-lipsticks-pat-mcgrath-labs-satinallure-lipstick-.png?w=1024" alt="Lipstick 8">
+      <h5>Pat McGrath SatinAllure</h5>
+      <p>High-end satin lipstick offering smooth, glossy finish and luxury feel.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 9 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="580">
+      <img src="https://cdn.shopify.com/s/files/1/0477/3327/6826/files/Shark_Matte_Lipstick_480x480.jpg?v=1701262062" alt="Lipstick 9">
+      <h5>Shark Matte Lipstick</h5>
+      <p>Matte texture, long-lasting wear, and non-drying comfort.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 10 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="640">
+      <img src="https://flyingcart.pk/cdn/shop/files/527_2_533x.jpg?v=1708427590" alt="Lipstick 10">
+      <h5>Fenty Beauty Lip Paint</h5>
+      <p>Ultra-thin texture with full coverage and vibrant color payoff.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 11 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="700">
+      <img src="https://m.media-amazon.com/images/I/41L4watIG0L._UF350,350_QL50_.jpg" alt="Lipstick 11">
+      <h5>Maybelline SuperStay Matte Ink</h5>
+      <p>Long-lasting matte lipstick that stays put for up to 16 hours.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 12 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="760">
+      <img src="https://media.naheed.pk/catalog/product/cache/2f2d0cb0c5f92580479e8350be94f387/1/1/1171858-1.jpg" alt="Lipstick 12">
+      <h5>L’Oréal Paris Color Riche</h5>
+      <p>Infused with nourishing oils for smooth, creamy application.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 13 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="820">
+      <img src="https://images-na.ssl-images-amazon.com/images/I/71xn7IX-95L._AC_UL375_SR375,375_.jpg" alt="Lipstick 13">
+      <h5>NYX Soft Matte Lip Cream</h5>
+      <p>Lightweight, creamy formula offering a modern matte finish.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 14 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="880">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbj4t1MM1I2Oz8VcxZt_bc0LruNSqg17bY8fkiO6Z2qkx8ayLqUQbtTmVgrrSY0_vf2Ps&usqp=CAU" alt="Lipstick 14">
+      <h5>Clinique Pop Lip Colour</h5>
+      <p>Rich color, smooth texture, and hydrating all-day wear.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 15 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="940">
+      <img src="https://www.dailylifeforever52.in/cdn/shop/files/G401_-_1.png?v=1753459068" alt="Lipstick 15">
+      <h5>Forever52 Lipstick</h5>
+      <p>High-pigment formula for bold color and long-lasting comfort.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 16 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1000">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOTtyLDkLUJdJ4_IJT0NHwhWu-dIwm1i5Az2ciZCwNnLY1fIF9mH9OnUXzOBvkrbFpDQ&usqp=CAU" alt="Lipstick 16">
+      <h5>YSL Rouge Volupté</h5>
+      <p>Luminous shine and creamy feel for a luxurious touch.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 17 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1060">
+      <img src="https://wwd.com/wp-content/uploads/2024/08/Elf-Cosmetics-Best-Pink-Lipsticks.jpg?w=1000" alt="Lipstick 17">
+      <h5>e.l.f. Cosmetics Lipstick</h5>
+      <p>Affordable, hydrating formula with rich pigment and comfort wear.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 18 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1120">
+      <img src="https://www.gosupps.com/media/catalog/product/cache/25/small_image/375x450/9df78eab33525d08d6e5fb8d27136e95/6/1/61sRoIMgs3L.jpg" alt="Lipstick 18">
+      <h5>Sephora Cream Lip Stain</h5>
+      <p>Velvety matte finish with weightless texture and intense color.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 19 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1180">
+      <img src="https://images.pexels.com/photos/2533266/pexels-photo-2533266.jpeg?cs=srgb&dl=pexels-suzyhazelwood-2533266.jpg&fm=jpg" alt="Lipstick 19">
+      <h5>Natural Matte Lipstick</h5>
+      <p>Elegant minimalist design with natural matte tone and smooth feel.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+    <!-- 20 -->
+    <div class="product-card" data-aos="zoom-in" data-aos-delay="1240">
+      <img src="https://www.jiomart.com/images/product/original/rvejcwqvpt/renee-prime-matte-lipstick-06-mulberry-wine-lightweight-long-lasting-formula-creamy-matte-finish-one-swipe-application-non-drying-vitamin-e-infused-4-5gm-product-images-orvejcwqvpt-p610639930-0-202411111715.jpg?im=Resize=(420,420)" alt="Lipstick 20">
+      <h5>Renee Prime Matte Lipstick</h5>
+      <p>Lightweight, long-lasting matte finish enriched with Vitamin E.</p>
+      <button class="btn-buy">Buy Now</button>
+    </div>
+
+  </div>
+
+  <footer data-aos="fade-up">© 2025 Glamify | All Rights Reserved 💋</footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+   function onenter() {
+      const val = document.getElementById('inp1').value.toLowerCase().trim();
+      if (!val) { alert('Type a product (e.g. foundation, sunscreen, powder)'); return; }
+      if (val.includes('powder')) location.href = 'powder.html';
+      else if (val.includes('lotion')) location.href = 'lotion.html';
+      else if (val.includes('lipgloss')) location.href = 'lipgloss.html';
+      else if (val.includes('foundation')) location.href = 'foundation.html';
+      else if (val.includes('facewash')) location.href = 'facewash.html';
+      else if (val.includes('sunscreen')) location.href = 'sunscreen.html';
+      else if (val.includes('lipstick') || val.includes('tick')) {  alert('Showing lipstick products on this page.'); }
+      else alert('No matching product page found!');
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', onenter);
+    document.getElementById('inp1').addEventListener('keydown', function(e){ if(e.key === 'Enter') onenter(); });
+
+
+    const modalEl = document.getElementById('productModal');
+    const bsModal = new bootstrap.Modal(modalEl);
+    const modalTitle = modalEl.querySelector('.modal-title');
+    const modalImg = document.getElementById('modalImg');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalBuy = document.getElementById('modalBuy');
+
+    document.querySelectorAll('.product-grid .btn-buy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const title = btn.dataset.title || btn.parentElement.querySelector('h5').innerText;
+        const img = btn.dataset.img || btn.parentElement.querySelector('img').src;
+        const desc = btn.dataset.desc || btn.parentElement.querySelector('p').innerText;
+
+        modalTitle.innerText = title;
+        modalImg.src = img;
+        modalDesc.innerText = desc;
+
+
+        modalBuy.onclick = () => { alert('Proceeding to buy: ' + title);  };
+
+        bsModal.show();
+      });
+    });
+  </script>
+</body>
+</html>
